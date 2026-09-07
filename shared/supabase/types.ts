@@ -19,6 +19,7 @@ export interface Profile {
   full_name: string;
   phone: string | null;
   email: string | null;
+  deleted_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -97,7 +98,21 @@ export interface Conversation {
   peer_specialty: string | null;
   last_message: string | null;
   last_message_at: string | null;
+  unread_count?: number;
   updated_at: string;
+}
+
+export interface PatientCategory {
+  id: string;
+  name: string;
+  color: string;
+  is_preset: boolean;
+  assigned_count: number;
+}
+
+export interface DoctorAppointmentMetric {
+  doctor_id: string;
+  total_appointments: number;
 }
 
 export interface ChatMessage {
@@ -141,6 +156,10 @@ export interface DoctorPatientRow {
   conversation_id: string | null;
   last_appointment_date: string | null;
   last_appointment_status: AppointmentStatus | null;
+  total_appointments: number;
+  category_id: string | null;
+  category_name: string | null;
+  category_color: string | null;
 }
 
 export interface ApprovedDoctor {

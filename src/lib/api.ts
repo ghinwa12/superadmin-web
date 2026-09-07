@@ -1,4 +1,5 @@
 import type {
+  DoctorAppointmentMetric,
   DoctorVerificationRow,
   VerificationStatus,
 } from "@shared/types";
@@ -19,6 +20,14 @@ export async function fetchVerifications(
   const { data, error } = await query;
   if (error) throw error;
   return (data ?? []) as DoctorVerificationRow[];
+}
+
+export async function fetchDoctorAppointmentMetrics(): Promise<
+  DoctorAppointmentMetric[]
+> {
+  const { data, error } = await supabase.rpc("list_doctor_appointment_metrics");
+  if (error) throw error;
+  return (data ?? []) as DoctorAppointmentMetric[];
 }
 
 export async function updateVerification(

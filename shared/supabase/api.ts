@@ -4,10 +4,12 @@ import type {
   ApprovedDoctor,
   ChatMessage,
   Conversation,
+  DoctorAppointmentMetric,
   DoctorPatientRow,
   DoctorVerificationRow,
   MedicalRecord,
   MedicalRecordType,
+  PatientCategory,
   VerificationStatus,
 } from "./types";
 
@@ -118,6 +120,78 @@ export async function sendMessage(
   });
   if (error) throw error;
   return data as string;
+}
+
+export async function markMessagesRead(
+  client: SupabaseClient,
+  conversationId: string
+) {
+  const { data, error } = await client.rpc("mark_messages_read", {
+    p_conversation_id: conversationId,
+  });
+  if (error) throw error;
+  return (data ?? 0) as number;
+}
+
+export async function listMyPatientCategories(client: SupabaseClient) {
+  const { data, error } = await client.rpc("list_my_patient_categories");
+  if (error) throw error;
+  return (data ?? []) as PatientCategory[];
+}
+
+export async function createPatientCategory(
+  client: SupabaseClient,
+  name: string,
+  color = "#64748b"
+) {
+  const { data, error } = await client.rpc("create_patient_category", {
+    p_name: name,
+    p_color: color,
+  });
+  if (error) throw error;
+  return data as string;
+}
+
+export async function updatePatientCategory(
+  client: SupabaseClient,
+  categoryId: string,
+  name: string,
+  color: string
+) {
+  const { error } = await client.rpc("update_patient_category", {
+    p_category_id: categoryId,
+    p_name: name,
+    p_color: color,
+  });
+  if (error) throw error;
+}
+
+export async function deletePatientCategory(
+  client: SupabaseClient,
+  categoryId: string
+) {
+  const { error } = await client.rpc("delete_patient_category", {
+    p_category_id: categoryId,
+  });
+  if (error) throw error;
+}
+
+export async function setPatientCategory(
+  client: SupabaseClient,
+  patientId: string,
+  categoryId: string | null
+) {
+  const { error } = await client.rpc("set_patient_category", {
+    p_patient_id: patientId,
+    p_category_id: categoryId,
+  });
+  if (error) throw error;
+}
+
+export async function listDoctorAppointmentMetrics(client: SupabaseClient) {
+  const { data, error } = await client.rpc("list_doctor_appointment_metrics");
+  if (error) throw error;
+  return (data ?? []) as DoctorAppointmentMetric[];
 }
 
 export async function setPatientMessaging(
