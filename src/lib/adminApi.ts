@@ -91,3 +91,18 @@ export async function adminSettleDoctor(doctorId: string) {
   if (error) throw new Error(error.message);
   return data as { id: string; appointments_count: number; amount: number };
 }
+
+/** Doctors who signed up with a phone only get an internal login address that is never shown. */
+export const displayEmail = (email: string | null) =>
+  !email ? "—" : email.endsWith("@phone.doclab.app") ? "None (signs in with phone)" : email;
+
+export async function adminResetDoctorPassword(userId: string, password: string) {
+  const { error } = await supabase.functions.invoke("admin-reset-password", {
+    body: { user_id: userId, password },
+  });
+  if (error) {
+    const ctx = (error as { context?: Response }).context;
+    const payload = ctx && typeof ctx.json === "function" ? await ctx.json().catch(() => null) : null;
+    throw new Error(payload?.error ?? "Could not reset the password");
+  }
+}
