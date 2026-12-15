@@ -1,19 +1,20 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./lib/auth";
-import { AppLayout } from "./layouts/AppLayout";
+import AdminLayout from "./pages/AdminLayout";
+import AdminOverview from "./pages/AdminOverview";
+import AdminDoctors from "./pages/AdminDoctors";
 import { LoginPage } from "./pages/LoginPage";
-import { VerificationsPage } from "./pages/VerificationsPage";
-import { DoctorsListPage } from "./pages/DoctorsListPage";
 
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route element={<AppLayout />}>
-          <Route index element={<Navigate to="/verifications" replace />} />
-          <Route path="/verifications" element={<VerificationsPage />} />
-          <Route path="/doctors" element={<DoctorsListPage />} />
+        <Route element={<AdminLayout />}>
+          <Route index element={<AdminOverview />} />
+          <Route path="/verification" element={<AdminDoctors queue />} />
+          <Route path="/doctors" element={<AdminDoctors />} />
+          <Route path="/verifications" element={<Navigate to="/verification" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
