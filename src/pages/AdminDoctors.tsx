@@ -128,7 +128,7 @@ export default function AdminDoctors({ queue = false }: { queue?: boolean }) {
                   >
                     <td>
                       <div className={styles.name}>{d.full_name ?? "—"}</div>
-                      <div className={styles.sub}>{d.email}</div>
+                      <div className={styles.sub}>{d.email?.endsWith("@phone.doclab.app") ? d.phone : d.email}</div>
                     </td>
                     <td>{d.specialty ?? "—"}</td>
                     <td>

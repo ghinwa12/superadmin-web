@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { AdminDoctor } from "../lib/adminApi";
-import { adminReviewDocument, adminSetDoctorStatus } from "../lib/adminApi";
+import { adminReviewDocument, adminSetDoctorStatus, displayEmail } from "../lib/adminApi";
+import { ResetPassword } from "./ResetPassword";
 import { DOC_TYPES, signedCredentialUrl, type DoctorDocument } from "../lib/documents";
 import styles from "./Admin.module.css";
 
@@ -164,7 +165,7 @@ export function DoctorReview({
             <dl className={styles.facts}>
               <div>
                 <dt>Email</dt>
-                <dd>{doctor.email ?? "—"}</dd>
+                <dd>{displayEmail(doctor.email)}</dd>
               </div>
               <div>
                 <dt>Phone</dt>
@@ -182,6 +183,8 @@ export function DoctorReview({
               </div>
             </dl>
           </section>
+
+          <ResetPassword key={doctor.user_id} userId={doctor.user_id} />
 
           <section className={styles.section}>
             <h3>Documents</h3>

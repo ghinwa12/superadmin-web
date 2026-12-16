@@ -41,6 +41,9 @@ export default function AdminLayout() {
         <NavLink to="/doctors" className={link}>
           All doctors
         </NavLink>
+        <NavLink to="/billing" className={link}>
+          Billing
+        </NavLink>
         <div className={styles.navFoot}>
           <span>{session?.user.email}</span>
           <button

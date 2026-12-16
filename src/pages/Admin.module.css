@@ -561,3 +561,36 @@
 .docInfo .badge {
   justify-self: start;
 }
+
+.notice {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e7f6ee;
+  color: #146c43;
+  font-size: 14px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.currency {
+  font-weight: 600;
+}
+
+.priceInput {
+  width: 120px;
+  padding: 7px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.table tbody tr.staticRow {
+  cursor: default;
+}
